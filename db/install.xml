@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<XMLDB PATH="local/onetopicfix/db" VERSION="2026060401" COMMENT="XMLDB file for local_onetopicfix"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="../../../lib/xmldb/xmldb.xsd">
+
+    <TABLES>
+        <TABLE NAME="local_onetopicfix_ctrl" COMMENT="Tabla de control de cursos a transformar">
+            <FIELDS>
+                <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+                <FIELD NAME="courseid" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0"/>
+                <FIELD NAME="term" TYPE="char" LENGTH="20" NOTNULL="false"/>
+                <FIELD NAME="scale" TYPE="char" LENGTH="20" NOTNULL="false"/>
+                <FIELD NAME="nrc" TYPE="char" LENGTH="100" NOTNULL="false"/>
+                <FIELD NAME="coursename" TYPE="text" NOTNULL="false"/>
+                <FIELD NAME="changed" TYPE="int" LENGTH="1" NOTNULL="true" DEFAULT="0"/>
+                <FIELD NAME="timecreated" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0"/>
+                <FIELD NAME="timemodified" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0"/>
+            </FIELDS>
+
+            <KEYS>
+                <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+            </KEYS>
+
+            <INDEXES>
+                <INDEX NAME="courseid_uix" UNIQUE="true" FIELDS="courseid"/>
+                <INDEX NAME="term_ix" UNIQUE="false" FIELDS="term"/>
+                <INDEX NAME="scale_ix" UNIQUE="false" FIELDS="scale"/>
+                <INDEX NAME="nrc_ix" UNIQUE="false" FIELDS="nrc"/>
+                <INDEX NAME="changed_ix" UNIQUE="false" FIELDS="changed"/>
+            </INDEXES>
+        </TABLE>
+    </TABLES>
+</XMLDB>
